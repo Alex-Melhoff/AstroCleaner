@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3949832880104986561}
   - component: {fileID: 3002987996662365529}
   - component: {fileID: 1599219632417612304}
+  - component: {fileID: 6585349805305023542}
   m_Layer: 0
   m_Name: Garbage
   m_TagString: Untagged
@@ -125,8 +126,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abcc6258fac308a4c987ad21b2b4e40f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrashObject
-  isValuableLoot: 0
-  baseReward: 10
-  lootMultiplier: 10
   destroyTime: 0.3
-  shrinkEffect: 1
+  expandingSpherePrefab: {fileID: 3878460609647707369, guid: ffa815892d4ee99408ccd6db9c7e4fd5, type: 3}
+  expandTime: 0.5
+--- !u!114 &6585349805305023542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4588059133549795893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aeaf0ee6a0381849865c124014d2692, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightObject
+  highlightColor: {r: 1, g: 0, b: 0, a: 1}
+  emissionIntensity: 2
+  triggerRadius: 5
+  objectRenderer: {fileID: 3949832880104986561}

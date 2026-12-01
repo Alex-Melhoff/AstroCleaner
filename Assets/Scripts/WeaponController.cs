@@ -36,7 +36,7 @@ public class WeaponController : MonoBehaviour
         RaycastHit hit;
 
         // 3. Проверяем попадание
-        if (Physics.Raycast(ray, out hit, range))
+        if (Physics.Raycast(ray, out hit, range, ~0, QueryTriggerInteraction.Ignore))
         {
             // Рисуем луч до точки попадания
             laserLine.SetPosition(1, hit.point);
