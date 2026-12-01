@@ -6,7 +6,7 @@ public class CameraController : MonoBehaviour
     public Transform target;
 
     [Header("Distance & Height")]
-    public float distance = 10f;
+    public float distance = 5f;
     public float heightOffset = 1.5f;
 
     [Header("Rotation")]
