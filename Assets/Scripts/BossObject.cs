@@ -13,6 +13,7 @@ public class BossObject : MonoBehaviour
     public Transform playerTarget;       // Ссылка на игрока
     public LineRenderer bossLaserLine;   // Компонент LineRenderer на боссе
     public Material bossLaserMaterial;   // Красный материал для луча
+    public float detectionRadius = 30f; // Радиус, в котором босс видит игрока
 
     [Header("Визуал урона")]
     public float hitFlashDuration = 0.15f; // Сколько босс "вспыхивает" при попадании
@@ -52,13 +53,24 @@ public class BossObject : MonoBehaviour
         {
             yield return new WaitForSeconds(fireInterval);
 
+            // Проверяем, есть ли игрок и в радиусе ли он
             if (playerTarget != null && !isDead)
             {
-                BossShoot();
+                float distanceToPlayer = Vector3.Distance(transform.position, playerTarget.position);
+
+                // Стреляем только если игрок в радиусе обнаружения
+                if (distanceToPlayer <= detectionRadius)
+                {
+                    BossShoot();
+                }
+                else
+                {
+                    // Опционально: вывод в консоль для отладки
+                    // Debug.Log($"Игрок слишком далеко: {distanceToPlayer:F1}м (радиус: {detectionRadius}м)");
+                }
             }
         }
     }
-
     void BossShoot()
     {
         // Красный луч от босса к игроку

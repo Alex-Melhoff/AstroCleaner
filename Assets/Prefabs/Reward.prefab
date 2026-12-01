@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5507132650243947718}
   - component: {fileID: 6077627914128444462}
   - component: {fileID: 8416879552480595740}
+  - component: {fileID: 4725410109301969342}
   m_Layer: 0
   m_Name: Reward
   m_TagString: Untagged
@@ -121,7 +122,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4562389121642822883}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a17f495678948c4da34acc6391e0f08, type: 3}
   m_Name: 
@@ -134,7 +135,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4562389121642822883}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: abcc6258fac308a4c987ad21b2b4e40f, type: 3}
   m_Name: 
@@ -142,3 +143,19 @@ MonoBehaviour:
   destroyTime: 0.3
   expandingSpherePrefab: {fileID: 0}
   expandTime: 0.5
+--- !u!114 &4725410109301969342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4562389121642822883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aeaf0ee6a0381849865c124014d2692, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HighlightObject
+  highlightColor: {r: 0, g: 1, b: 0, a: 1}
+  emissionIntensity: 2
+  triggerRadius: 5
+  objectRenderer: {fileID: 1168687406604697838}
