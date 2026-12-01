@@ -38,19 +38,22 @@ public class WeaponController : MonoBehaviour
         // 3. Проверяем попадание
         if (Physics.Raycast(ray, out hit, range))
         {
-            // Конец луча — в точке попадания
+            // Рисуем луч до точки попадания
             laserLine.SetPosition(1, hit.point);
 
-            // Если попали в объект со скриптом TrashObject — уничтожаем его
-            TrashObject trash = hit.collider.GetComponent<TrashObject>();
-            if (trash != null)
+            // Проверяем, что именно мы подстрелили
+            if (hit.collider.TryGetComponent<TrashObject>(out TrashObject trash))
             {
                 trash.TakeDamage();
+            }
+            else if (hit.collider.TryGetComponent<BossObject>(out BossObject boss))
+            {
+                boss.TakeDamage(); // 1 урон за выстрел
             }
         }
         else
         {
-            // Если не попали ни во что, рисуем луч на максимальную дальность
+            // Если не попали — рисуем луч на максимальную дальность
             laserLine.SetPosition(1, ray.GetPoint(range));
         }
 
