@@ -15,50 +15,6 @@ public class PlayerLogic : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.linearVelocity = Vector3.zero; // Или rb.velocity в старых версиях
     }
-
-    /*void Update()
-    {
-        // 1. Считываем горизонтальный ввод (WASD)
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
-
-        // 2. Считываем вертикальный ввод (Space / Ctrl)
-        float y = 0;
-        if (Input.GetKey(KeyCode.Space)) y += 1f;
-        if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) y -= 1f;
-
-        // 3. Получаем направление камеры
-        Camera cam = Camera.main;
-        if (cam != null)
-        {
-            // "Вперёд" камеры, но без вертикального наклона
-            Vector3 camForward = cam.transform.forward;
-            camForward.y = 0;
-            camForward.Normalize();
-
-            // "Вправо" камеры, тоже без наклона
-            Vector3 camRight = cam.transform.right;
-            camRight.y = 0;
-            camRight.Normalize();
-
-            // Складываем направления: W/S = вперёд/назад камеры, A/D = вправо/влево камеры
-            Vector3 horizontalMove = (camForward * v) + (camRight * h);
-
-            // Если есть горизонтальный ввод — нормализуем, чтобы по диагонали не было быстрее
-            if (horizontalMove.sqrMagnitude > 0)
-            {
-                horizontalMove.Normalize();
-            }
-
-            // Итоговый вектор движения: горизонталь + вертикаль
-            moveInput = new Vector3(horizontalMove.x, y, horizontalMove.z);
-        }
-        else
-        {
-            // Фоллбэк, если камеры нет (на всякий случай)
-            moveInput = new Vector3(h, y, v);
-        }
-    }*/
     void Update()
     {
         // 1. Считываем ввод
@@ -116,21 +72,22 @@ public class PlayerLogic : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
         }
     }
-
     void FixedUpdate()
     {
-        // Если нет никакого ввода — стоим
-        if (moveInput.sqrMagnitude == 0)
+        // Если нет ввода от клавиатуры
+        if (moveInput.sqrMagnitude < 0.1f)
         {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            return;
+            // "Мертвая зона": если скорость очень маленькая (дрейф), обнуляем её
+            if (rb.linearVelocity.sqrMagnitude < 0.5f)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                return;
+            }
         }
 
-        // Определяем скорость (буст или обычная)
+        // Если есть ввод — двигаемся
         float speed = Input.GetKey(KeyCode.LeftShift) ? boostSpeed : normalSpeed;
-
-        // Применяем скорость
         rb.linearVelocity = moveInput.normalized * speed;
     }
 }
